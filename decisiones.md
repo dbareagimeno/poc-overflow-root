@@ -153,6 +153,7 @@ objetivo. Mas seria overengineering.
 - Local (unicorn+capstone): 300/300 payloads, 300 variantes distintas.
 - Real (Linux x86_64, host `datacenter`): 200/200 ejecuciones con execve
   correcto. Offset real extraido: 88. Gadget real: `0x40116a`.
-- **Pendiente:** escalada a root real (instalacion setuid + `sudo -u
-  nobody`). El mecanismo (setuid -> euid 0 -> setuid(0)/setgid(0)) esta
-  probado en codigo; falta ejecutarlo con sudo.
+- **Escalada a root real: confirmada.** Instalé `vuln` como setuid root
+  (4755) y lo lance como `nobody` (no-root): `id` devolvio
+  `uid=0(root) gid=0(root) groups=0(root),65534(nobody)`. El grupo
+  `nobody` confirma que arranco sin privilegios y los gana por el setuid.
